@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sorry Shirsti ❤️</title>
+<style>
+  body {
+    background: #fff0f5;
+    font-family: 'Arial', sans-serif;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    margin: 0;
+    text-align: center;
+    overflow: hidden;
+    position: relative;
+  }
+
+  h1 {
+    font-size: 3em;
+    color: #ff3366;
+    margin-bottom: 20px;
+    z-index: 2;
+  }
+
+  p {
+    font-size: 1.5em;
+    color: #ff6699;
+    z-index: 2;
+  }
+
+  button {
+    padding: 15px 30px;
+    margin-top: 30px;
+    font-size: 1.2em;
+    background: #ff66a3;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    color: white;
+    transition: transform 0.2s;
+    z-index: 2;
+  }
+
+  button:hover {
+    transform: scale(1.1);
+    background: #ff3385;
+  }
+
+  .video-container {
+    margin-top: 30px;
+    width: 80%;
+    max-width: 560px;
+    z-index: 1;
+  }
+
+  /* Heart animation */
+  .heart {
+    position: absolute;
+    color: #ff3366;
+    font-size: 24px;
+    animation: float 4s linear infinite;
+    opacity: 0.8;
+  }
+
+  @keyframes float {
+    0% { transform: translateY(100vh) scale(0.5); opacity: 0.8; }
+    50% { opacity: 1; }
+    100% { transform: translateY(-10vh) scale(1); opacity: 0; }
+  }
+</style>
+</head>
+<body>
+<h1>Hey Shirsti 😇</h1>
+<p>It’s Anwesh… I just wanted to say <strong>Sorry</strong> 💖</p>
+<button onclick="forgiveMe()">Forgive me?</button>
+
+<div class="video-container">
+  <!-- YouTube embed of Ishq Bulaava -->
+  <iframe width="100%" height="315" 
+    src="https://www.youtube.com/embed/c2gSzYLJ8sY?autoplay=1&loop=1&playlist=c2gSzYLJ8sY" 
+    title="Ishq Bulaava" frameborder="0" allow="autoplay; encrypted-media" allowfullscreen>
+  </iframe>
+</div>
+
+<script>
+// Button click: alert + confetti
+function forgiveMe() {
+    alert("Thank you for forgiving me, Shirsti! 🥰");
+    createHearts(30);
+}
+
+// Generate floating hearts
+function createHearts(count) {
+    for(let i=0; i<count; i++) {
+        let heart = document.createElement('div');
+        heart.className = 'heart';
+        heart.style.left = Math.random() * window.innerWidth + 'px';
+        heart.style.fontSize = (20 + Math.random()*30) + 'px';
+        heart.style.animationDuration = (3 + Math.random()*3) + 's';
+        heart.innerHTML = '❤️';
+        document.body.appendChild(heart);
+        setTimeout(() => { heart.remove(); }, 4000);
+    }
+}
+
+// Continuous soft heart animation
+setInterval(() => { createHearts(2); }, 1000);
+</script>
+</body>
+</html>
